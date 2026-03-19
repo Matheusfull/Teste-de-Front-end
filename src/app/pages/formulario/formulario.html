@@ -1,0 +1,58 @@
+<div class="container">
+
+    <div class="toast success" *ngIf="sucesso">
+        Dados enviados com sucesso!
+    </div>
+
+    <div class="toast error" *ngIf="erroCep">
+        CEP não encontrado
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" class="form">
+
+        <h2>Buscar CEP</h2>
+
+        <div class="form-group">
+            <label for="cep">CEP</label>
+            <input formControlName="cep" (blur)="onCepBlur()" id="cep" placeholder="Digite o CEP"
+                [class.invalid]="form.get('cep')?.invalid && form.get('cep')?.touched" />
+            <div class="error-text" *ngIf="form.get('cep')?.invalid && form.get('cep')?.touched">
+                CEP inválido
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Logradouro</label>
+            <input formControlName="logradouro" />
+        </div>
+
+        <div class="form-group">
+            <label>Bairro</label>
+            <input formControlName="bairro" />
+        </div>
+
+        <div class="form-group">
+            <label>Cidade</label>
+            <input formControlName="cidade" />
+        </div>
+
+        <div class="form-group">
+            <label>Estado</label>
+            <input formControlName="estado" />
+        </div>
+
+        <div class="form-group">
+            <label>IBGE</label>
+            <input formControlName="ibge" />
+        </div>
+
+        <button type="submit" [disabled]="form.invalid || !form.get('logradouro')?.value">
+            Enviar
+        </button>
+
+        <div class="loading" *ngIf="loading">
+            Buscando CEP...
+        </div>
+
+    </form>
+</div>
